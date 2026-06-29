@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Karyawan | Sistem Absensi</title>
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            color: #333;
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #1e3a8a;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .navbar h2 {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+
+        .navbar a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .welcome-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .welcome-text h3 {
+            font-size: 22px;
+            color: #1e3a8a;
+            margin-bottom: 5px;
+        }
+
+        .welcome-text p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .live-clock {
+            font-size: 24px;
+            font-weight: 700;
+            color: #3b82f6;
+            background: #eff6ff;
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: 1px solid #bfdbfe;
+            text-align: center;
+        }
+
+        /* Absensi Card */
+        .absensi-box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .absensi-box h4 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-absensi {
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .btn-hadir {
+            background: #10b981;
+        }
+
+        .btn-hadir:hover {
+            background: #059669;
+            transform: translateY(-2px);
+        }
+
+        .btn-izin {
+            background: #f59e0b;
+        }
+
+        .btn-izin:hover {
+            background: #d97706;
+            transform: translateY(-2px);
+        }
+
+        /* Table History */
+        .history-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .history-section h4 {
+            font-size: 18px;
+            color: #1e3a8a;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: center;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 14px;
+        }
+
+        th {
+            background: #f8fafc;
+            color: #475569;
+            font-weight: 600;
+        }
+
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .status-hadir { background: #d1fae5; color: #065f46; }
+        .status-izin { background: #fef3c7; color: #92400e; }
+        .status-alpha { background: #fee2e2; color: #991b1b; }
+
+        /* Toast Alert */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            background: #10b981;
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 1000;
+            font-weight: 500;
+        }
+
+        @media (max-width: 600px) {
+            .welcome-section { flex-direction: column; text-align: center; }
+            .action-buttons { flex-direction: column; width: 100%; }
+            .btn-absensi { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <h2>Sistem Absensi Karyawan</h2>
+        <a href="index.html"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+            <div class="welcome-text">
+                <h3 id="employeeName">Selamat Datang, Karyawan</h3>
+                <p>ID Karyawan: <span id="employeeId">-</span></p>
+            </div>
+            <div class="live-clock" id="clock">00:00:00</div>
+        </div>
+
+        <!-- Absensi Action Box -->
+        <div class="absensi-box">
+            <h4>Silakan Lakukan Absensi Hari Ini</h4>
+            <div class="action-buttons">
+                <button class="btn-absensi btn-hadir" onclick="submitAbsensi('Hadir')">
+                    <i class="fa-solid fa-circle-check"></i> Absen Hadir
+                </button>
+                <button class="btn-absensi btn-izin" onclick="submitAbsensi('Izin')">
+                    <i class="fa-solid fa-envelope"></i> Ajukan Izin
+                </button>
+            </div>
+        </div>
+
+        <!-- History Table -->
+        <div class="history-section">
+            <h4>Riwayat Absensi Anda</h4>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tanggal</th>
+                            <th>ID Karyawan</th>
+                            <th>Status Absensi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyData">
+                        <!-- Data loaded dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toastBox" class="toast">Absensi berhasil dikirim!</div>
+
+    <script>
+        // Ambil data ID dari session/URL simulasi login di index.html
+        // Secara default jika diklik dari index.html, kita tangkap ID-nya
+        const currentEmployeeId = localStorage.getItem("loggedInUser") || "005";
+        document.getElementById("employeeId").innerText = currentEmployeeId;
+        document.getElementById("employeeName").innerText = "Selamat Datang, Karyawan (" + currentEmployeeId + ")";
+
+        // GANTI URL INI dengan Google Apps Script Web App yang sama dengan Admin jika ingin write ke sheet yang sama
+        const API_URL = "https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec";
+
+        // Live Clock
+        setInterval(() => {
+            const now = new Date();
+            document.getElementById("clock").innerText = now.toLocaleTimeString('id-ID');
+        }, 1000);
+
+        // Load history data (bisa filter berdasarkan user ini)
+        async function loadHistory() {
+            try {
+                let res = await fetch(API_URL);
+                let data = await res.json();
+                
+                // Filter hanya data milik karyawan aktif ini saja jika API mengembalikan seluruh data
+                // Untuk simulasi bahan tes, jika fetch gagal/kosong kita buat data dummy lokal
+                renderHistory(data.filter(item => item.id === currentEmployeeId || !item.id));
+            } catch (err) {
+                console.log("Menggunakan riwayat simulasi lokal.");
+                let dummyHistory = [
+                    { tanggal: "2026-06-29", id: currentEmployeeId, status: "Hadir" },
+                    { tanggal: "2026-06-28", id: currentEmployeeId, status: "Hadir" }
+                ];
+                renderHistory(dummyHistory);
+            }
+        }
+
+        function renderHistory(data) {
+            let tbody = document.getElementById("historyData");
+            tbody.innerHTML = "";
+            
+            if(data.length === 0) {
+                tbody.innerHTML = "<tr><td colspan='3'>Belum ada riwayat absensi.</td></tr>";
+                return;
+            }
+
+            data.forEach(item => {
+                let badgeClass = "status-alpha";
+                if(item.status === "Hadir") badgeClass = "status-hadir";
+                else if(item.status === "Izin") badgeClass = "status-izin";
+
+                let row = `<tr>
+                    <td>${item.tanggal}</td>
+                    <td>${item.id || currentEmployeeId}</td>
+                    <td><span class="status-badge ${badgeClass}">${item.status}</span></td>
+                </tr>`;
+                tbody.innerHTML += row;
+            });
+        }
+
+        // Kirim Absensi (POST ke Google Apps Script)
+        async function submitAbsensi(status) {
+            const today = new Date().toISOString().split('T')[0];
+            
+            showToast("Memproses absensi...");
+
+            try {
+                // Skema pengiriman data ke Google Apps Script (Metode POST)
+                let res = await fetch(API_URL, {
+                    method: "POST",
+                    mode: "no-cors", // Menghindari CORS issue pada Google Apps Script
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        id: currentEmployeeId,
+                        tanggal: today,
+                        status: status
+                    })
+                });
+                
+                showToast("Absen " + status + " berhasil dicatat!");
+            } catch (err) {
+                // Simulasi jika offline / lokal
+                showToast("Simulasi Berhasil: Absen " + status + " disimpan!");
+                
+                // Tambahkan langsung ke tabel untuk bahan demo presentasi
+                let tbody = document.getElementById("historyData");
+                let badgeClass = status === "Hadir" ? "status-hadir" : "status-izin";
+                let row = `<tr>
+                    <td>${today} (Baru)</td>
+                    <td>${currentEmployeeId}</td>
+                    <td><span class="status-badge ${badgeClass}">${status}</span></td>
+                </tr>`;
+                tbody.innerHTML = row + tbody.innerHTML;
+            }
+        }
+
+        function showToast(msg) {
+            let toast = document.getElementById("toastBox");
+            toast.innerText = msg;
+            toast.style.display = "block";
+            setTimeout(() => { toast.style.display = "none"; }, 3000);
+        }
+
+        // Jalankan saat load
+        loadHistory();
+    </script>
+</body>
+</html>
