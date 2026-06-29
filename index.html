@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Sistem Absensi Karyawan</title>
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==========================================================================
+           RESET & BASE STYLES
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Background gradien modern dengan nuansa biru tua #1E3A8A */
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #3b82f6 100%);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Dekorasi lingkaran abstrak untuk memperkuat efek Glassmorphism */
+        body::before, body::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            z-index: 1;
+            filter: blur(5px);
+            animation: float 6s ease-in-out infinite;
+        }
+        body::before {
+            width: 250px;
+            height: 250px;
+            background: rgba(59, 130, 246, 0.4);
+            top: 10%;
+            left: 15%;
+        }
+        body::after {
+            width: 300px;
+            height: 300px;
+            background: rgba(30, 58, 138, 0.6);
+            bottom: 10%;
+            right: 15%;
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.05); }
+        }
+
+        /* ==========================================================================
+           GLASSMORPHISM LOGIN CARD (iOS Style)
+           ========================================================================== */
+        .login-container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 420px;
+            /* Efek Frosted Glass tebal khas iOS */
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInSlide 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeInSlide {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ==========================================================================
+           HEADER & BRANDING
+           ========================================================================== */
+        .login-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .logo-wrapper {
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 15px;
+            font-size: 32px;
+            color: #ffffff;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .login-container:hover .logo-wrapper {
+            transform: scale(1.05) rotate(5deg);
+        }
+
+        .login-header h1 {
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .login-header p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 13px;
+        }
+
+        /* ==========================================================================
+           FORM INPUTS
+           ========================================================================== */
+        .form-group {
+            position: relative;
+            margin-bottom: 22px;
+        }
+
+        .form-group i.input-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 45px 14px 48px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            outline: none;
+            color: #ffffff;
+            font-size: 14px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Efek fokus input premium */
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+        }
+
+        /* Transisi warna ikon saat input aktif */
+        .form-control:focus ~ i.input-icon {
+            color: #3b82f6;
+        }
+
+        /* Toggle Show/Hide Password */
+        .password-toggle {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            padding: 4px;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .password-toggle:hover {
+            color: #ffffff;
+        }
+
+        /* Placeholder style */
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        /* ==========================================================================
+           OPTIONS (REMEMBER ME & FORGOT PASSWORD)
+           ========================================================================== */
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 13px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.7);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .remember-me input {
+            margin-right: 8px;
+            accent-color: #3b82f6;
+            cursor: pointer;
+            width: 15px;
+            height: 15px;
+        }
+
+        .forgot-password {
+            color: #3b82f6;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .forgot-password:hover {
+            color: #60a5fa;
+            text-decoration: underline;
+        }
+
+        /* ==========================================================================
+           BUTTONS & NOTIFICATIONS
+           ========================================================================== */
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #3b82f6 0%, #1e3a8a 100%);
+            border: none;
+            border-radius: 14px;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.45);
+            background: linear-gradient(135deg, #60a5fa 0%, #1e3a8a 100%);
+        }
+
+        .btn-login:active {
+            transform: translateY(0);
+        }
+
+        /* Spinner Loading */
+        .spinner {
+            display: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #ffffff;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Toast Alert (Notifikasi Sukses/Gagal) */
+        .toast-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 12px;
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            transform: translateX(120%);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 100;
+        }
+
+        .toast-notification.show {
+            transform: translateX(0);
+        }
+
+        .toast-success {
+            background: rgba(16, 185, 129, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .toast-error {
+            background: rgba(239, 68, 68, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        /* ==========================================================================
+           FOOTER
+           ========================================================================== */
+        .login-footer {
+            text-align: center;
+            margin-top: 30px;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 11px;
+            letter-spacing: 0.5px;
+        }
+
+        /* ==========================================================================
+           RESPONSIVE BREAKPOINTS (Android, iPhone, Tablet)
+           ========================================================================== */
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+            .login-container {
+                padding: 30px 20px;
+                border-radius: 20px;
+            }
+            .login-header h1 {
+                font-size: 18px;
+            }
+            .form-control {
+                padding: 12px 40px 12px 42px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Card Container Utama -->
+    <div class="login-container">
+        
+        <!-- Header / Identitas Web -->
+        <div class="login-header">
+            <div class="logo-wrapper">
+                <!-- Gunakan ikon gedung/kantor sementara sebelum ada file logo.png -->
+                <i class="fa-solid : bxs-briefcase fa-building-user"></i>
+            </div>
+            <h1>Sistem Absensi</h1>
+            <p>Silakan masuk menggunakan akun Anda</p>
+        </div>
+
+        <!-- Form Elemen -->
+        <form id="loginForm" onsubmit="handleLogin(event)">
+            
+            <!-- Input Username / ID Karyawan -->
+            <div class="form-group">
+                <input type="text" id="username" class="form-control" placeholder="Username atau ID Karyawan" required autocomplete="username">
+                <i class="fa-solid fa-user input-icon"></i>
+            </div>
+
+            <!-- Input Password -->
+            <div class="form-group">
+                <input type="password" id="password" class="form-control" placeholder="Kata Sandi" required autocomplete="current-password">
+                <i class="fa-solid fa-lock input-icon"></i>
+                <i class="fa-solid fa-eye password-toggle" id="togglePassword" onclick="togglePasswordVisibility()"></i>
+            </div>
+
+            <!-- Opsi Tambahan -->
+            <div class="form-options">
+                <label class="remember-me">
+                    <input type="checkbox" id="rememberMe">
+                    Ingat Saya
+                </label>
+                <a href="#" class="forgot-password" onclick="triggerAlert('Fitur reset password hubungi IT Administrator.', 'error')">Lupa Password?</a>
+            </div>
+
+            <!-- Tombol Submit / Login -->
+            <button type="submit" class="btn-login" id="btnLogin">
+                <span id="btnText">MASUK</span>
+                <div class="spinner" id="btnSpinner"></div>
+            </button>
+
+        </form>
+
+        <!-- Informasi Hak Cipta -->
+        <div class="login-footer">
+            &copy; 2026 Sistem Absensi Karyawan v1.0
+        </div>
+    </div>
+
+    <!-- Elemen Toast Kustom untuk Notifikasi -->
+    <div id="toast" class="toast-notification">
+        <i id="toastIcon" class="fa-solid"></i>
+        <span id="toastMessage">Pesan Notifikasi</span>
+    </div>
+
+    <!-- ==========================================================================
+         JAVASCRIPT LOGIC (Vanilla JS)
+         ========================================================================== */ -->
+    <script>
+        // Fungsi untuk melihat/menyembunyikan password (Show/Hide)
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById('password');
+            const toggleIcon = document.getElementById('togglePassword');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+
+        // Fungsi menampilkan Notifikasi Toast premium
+        function triggerToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastIcon = document.getElementById('toastIcon');
+            const toastMessage = document.getElementById('toastMessage');
+
+            // Reset kelas tipe sebelumnya
+            toast.className = 'toast-notification';
+            
+            if (type === 'success') {
+                toast.classList.add('toast-success');
+                toastIcon.className = 'fa-solid fa-circle-check';
+            } else {
+                toast.classList.add('toast-error');
+                toastIcon.className = 'fa-solid fa-circle-exclamation';
+            }
+
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+
+            // Sembunyikan otomatis setelah 3.5 detik
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3500);
+        }
+
+        // Fungsi pembantu jika link belum berfungsi penuh
+        function triggerAlert(msg, type) {
+            triggerToast(msg, type);
+        }
+
+        // Logika penanganan Event Login (Simulasi Akun Dummy)
+        function handleLogin(event) {
+            event.preventDefault(); // Mencegah reload halaman bawaan form
+
+            const usernameInput = document.getElementById('username').value.trim();
+            const passwordInput = document.getElementById('password').value;
+            const btnLogin = document.getElementById('btnLogin');
+            const btnText = document.getElementById('btnText');
+            const btnSpinner = document.getElementById('btnSpinner');
+
+            // Aktivasi status loading pada tombol login
+            btnLogin.disabled = true;
+            btnText.style.display = 'none';
+            btnSpinner.style.display = 'block';
+
+            // Simulasi delay jaringan/proses database 1.5 detik
+            setTimeout(() => {
+                
+                /* 
+                  LOGIKA KONDISIONAL BERDASARKAN USERNAME
+                  Sesuai rencana, role ditentukan langsung dari ID/Username:
+                  - Akun Admin: username "admin", pass "admin123" -> dashboard-admin.html
+                  - Akun Karyawan: username "001" sampai "999", pass "123456" -> dashboard-karyawan.html
+                */
+                if (usernameInput === 'admin' && passwordInput === 'admin123') {
+                    triggerToast('Login Admin berhasil! Mengalihkan...', 'success');
+                    
+                    setTimeout(() => {
+                        window.location.href = 'dashboard-admin.html';
+                    }, 1000);
+
+                } else if (!isNaN(usernameInput) && usernameInput.length >= 3 && passwordInput === '123456') {
+                    // Mendeteksi jika input berupa angka/ID Karyawan (contoh: 001)
+                    triggerToast('Login Karyawan berhasil! Mengalihkan...', 'success');
+                    
+                    setTimeout(() => {
+                        window.location.href = 'dashboard-karyawan.html';
+                    }, 1000);
+
+                } else {
+                    // Jika data tidak cocok dengan skema dummy manapun
+                    triggerToast('Username atau Password salah!', 'error');
+                    
+                    // Kembalikan status tombol normal
+                    btnLogin.disabled = false;
+                    btnText.style.display = 'block';
+                    btnSpinner.style.display = 'none';
+                }
+
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
